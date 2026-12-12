@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #f7fbfa;
+    color: #203247;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .bg-hero-gradient {
+    background: radial-gradient(circle at 12% 20%, #bdebe5 0%, #ddf5ef 36%, #f8fbfa 68%, #fff0e9 100%);
+  }
+
+  .bg-mint-card {
+    background: linear-gradient(135deg, #ffffff 0%, #eef9f6 65%, #ddf5ef 100%);
+  }
+
+  .bg-peach-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fff7f3 65%, #ffe0d3 100%);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(229, 238, 236, 0.9);
+  }
+
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#19B5A9] to-[#078F86] px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-peach {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F58A71] to-[#E66C52] px-5 py-2.5 text-sm font-semibold text-white shadow-peachGlow transition-all duration-200 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60;
+  }
+
+  .btn-outline-mint {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#E5EEEC] bg-white px-5 py-2.5 text-sm font-semibold text-[#203247] shadow-sm transition-all duration-200 hover:border-[#19B5A9] hover:bg-[#DDF5EF]/50;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-[#E5EEEC] bg-white shadow-card transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-[#E5EEEC] bg-white px-3.5 py-2.5 text-sm text-[#203247] placeholder-[#64748B]/70 outline-none transition-all focus:border-[#19B5A9] focus:ring-2 focus:ring-[#BDEBE5]/60;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f7f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdebe5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #19b5a9;
+}
