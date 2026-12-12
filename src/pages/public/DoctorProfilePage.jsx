@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useHospital } from '../../context/HospitalContext';
-import { formatCurrency } from '../../utils/formatters';
+import { assetUrl, formatCurrency } from '../../utils/formatters';
 import EmptyState from '../../components/common/EmptyState';
 
 export default function DoctorProfilePage() {
@@ -54,10 +54,10 @@ export default function DoctorProfilePage() {
         <div className="card-surface p-6 sm:p-8 lg:col-span-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <img
-              src={doctor.image}
+              src={assetUrl(doctor.image)}
               alt={doctor.name}
               onError={(e) => {
-                e.currentTarget.src = '/images/hero-doctor.jpg';
+                e.currentTarget.src = assetUrl('/images/hero-doctor.jpg');
               }}
               className="h-36 w-36 shrink-0 rounded-3xl object-cover object-top border-2 border-[#BDEBE5] bg-[#DDF5EF]"
             />

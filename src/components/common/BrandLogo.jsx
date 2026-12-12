@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../../utils/formatters';
 
 export default function BrandLogo({ to = '/', compact = false }) {
   return (
@@ -8,7 +9,7 @@ export default function BrandLogo({ to = '/', compact = false }) {
       aria-label="Vanshika Multispeciality Hospital Home"
     >
       <img
-        src="/images/vanshika-logo.png"
+        src={assetUrl('/images/vanshika-logo.png')}
         alt="Vanshika Multispeciality Hospital"
         className={`w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] ${
           compact ? 'h-9 sm:h-10' : 'h-10 sm:h-12'

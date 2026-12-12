@@ -1,3 +1,12 @@
+export const assetUrl = (path = '') => {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  const clean = path.replace(/^\/+/, '');
+  return `${import.meta.env.BASE_URL}${clean}`;
+};
+
 export const formatCurrency = (amount) => {
   const num = Number(amount) || 0;
   return new Intl.NumberFormat('en-IN', {

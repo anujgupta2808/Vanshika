@@ -16,7 +16,7 @@ import {
 import { DEPARTMENTS_DATA } from '../../data/departmentsData';
 import { useHospital } from '../../context/HospitalContext';
 import { useAuth } from '../../context/AuthContext';
-import { formatCurrency, formatDate } from '../../utils/formatters';
+import { assetUrl, formatCurrency, formatDate } from '../../utils/formatters';
 import FormInput from '../../components/common/FormInput';
 import AppointmentCard from '../../components/appointments/AppointmentCard';
 import Modal from '../../components/common/Modal';
@@ -273,7 +273,7 @@ export default function AppointmentsPage() {
                       }`}
                     >
                       <img
-                        src={doc.image}
+                        src={assetUrl(doc.image)}
                         alt={doc.name}
                         className="h-16 w-16 rounded-2xl object-cover object-top border border-[#E5EEEC]"
                       />

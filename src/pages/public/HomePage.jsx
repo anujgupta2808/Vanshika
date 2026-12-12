@@ -21,6 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useHospitalData } from '../../hooks/useHospitalData';
+import { assetUrl } from '../../utils/formatters';
 import {
   AppointmentCalendarIllustration,
   BloodBagIllustration,
@@ -164,7 +165,7 @@ export default function HomePage() {
                 {/* Doctor Visual */}
                 <div className="relative h-72 w-60 shrink-0 overflow-hidden rounded-[2rem] border-4 border-white/90 bg-[#DDF5EF] shadow-glass sm:h-80 sm:w-64">
                   <img
-                    src="/images/hero-doctor.jpg"
+                    src={assetUrl('/images/hero-doctor.jpg')}
                     alt="Vanshika Hospital Senior Doctor"
                     className="h-full w-full object-cover object-top"
                   />
@@ -253,7 +254,7 @@ export default function HomePage() {
                 <div className="mt-5 rounded-2xl border border-[#E5EEEC] bg-[#F8FCFB] p-4">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                     <img
-                      src={activeDoctor.image}
+                      src={assetUrl(activeDoctor.image)}
                       alt={activeDoctor.name}
                       className="h-28 w-28 shrink-0 rounded-2xl object-cover object-top border border-[#E5EEEC]"
                     />

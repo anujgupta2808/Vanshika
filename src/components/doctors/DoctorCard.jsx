@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BadgeCheck, CalendarPlus, HeartHandshake, Star, Users } from 'lucide-react';
-import { formatCurrency } from '../../utils/formatters';
+import { assetUrl, formatCurrency } from '../../utils/formatters';
 
 export default function DoctorCard({ doctor, compact = false }) {
   return (
@@ -9,11 +9,11 @@ export default function DoctorCard({ doctor, compact = false }) {
         <div className="flex items-start gap-4">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#DDF5EF] border border-[#E5EEEC]">
             <img
-              src={doctor.image}
+              src={assetUrl(doctor.image)}
               alt={doctor.name}
               loading="lazy"
               onError={(e) => {
-                e.currentTarget.src = '/images/hero-doctor.jpg';
+                e.currentTarget.src = assetUrl('/images/hero-doctor.jpg');
               }}
               className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
             />
